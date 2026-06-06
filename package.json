@@ -1,0 +1,20 @@
+{
+  "name": "caretrack-mrms",
+  "version": "1.0.0",
+  "description": "CareTrack Clinic medical records management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<your-github-username>/caretrack-mrms.git"
+  },
+  "author": "Muhammad Ali",
+  "license": "MIT",
+  "homepage": "https://github.com/<your-github-username>/caretrack-mrms#readme"
+}

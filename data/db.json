@@ -1,0 +1,168 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "name": "Admin User",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "u-clinician",
+      "name": "Clinician User",
+      "username": "clinician",
+      "password": "clinic123",
+      "role": "clinician"
+    },
+    {
+      "id": "u-reception",
+      "name": "Reception User",
+      "username": "reception",
+      "password": "frontdesk123",
+      "role": "reception"
+    }
+  ],
+  "doctors": [
+    {
+      "id": "doc-1",
+      "name": "Dr. Dilshod Karimov",
+      "specialty": "Cardiology",
+      "department": "Heart Care",
+      "contact": "+998 90 111 22 33"
+    },
+    {
+      "id": "doc-2",
+      "name": "Dr. Malika Saidova",
+      "specialty": "Neurology",
+      "department": "Neuroscience",
+      "contact": "+998 91 222 33 44"
+    },
+    {
+      "id": "doc-3",
+      "name": "Dr. Aziz Rakhimov",
+      "specialty": "Dermatology",
+      "department": "Skin Clinic",
+      "contact": "+998 93 333 44 55"
+    },
+    {
+      "id": "doc-4",
+      "name": "Dr. Sevara Tursunova",
+      "specialty": "Orthopedics",
+      "department": "Bone & Joint",
+      "contact": "+998 94 444 55 66"
+    },
+    {
+      "id": "doc-5",
+      "name": "Dr. Jamshid Akbarov",
+      "specialty": "General Practice",
+      "department": "Primary Care",
+      "contact": "+998 95 555 66 77"
+    },
+    {
+      "id": "doc-6",
+      "name": "Dr. Nargiza Yuldasheva",
+      "specialty": "Radiology",
+      "department": "Diagnostics",
+      "contact": "+998 97 777 88 99"
+    }
+  ],
+  "patients": [
+    {
+      "id": "pat-1",
+      "firstName": "Muhammad",
+      "lastName": "Aliyev",
+      "dob": "1998-04-12",
+      "gender": "Male",
+      "phone": "+998 97 123 45 67",
+      "address": "Tashkent, Chilonzor",
+      "doctorId": "doc-1"
+    },
+    {
+      "id": "pat-2",
+      "firstName": "Zarina",
+      "lastName": "Nazarova",
+      "dob": "1989-11-03",
+      "gender": "Female",
+      "phone": "+998 99 765 43 21",
+      "address": "Tashkent, Yunusobod",
+      "doctorId": "doc-2"
+    },
+    {
+      "id": "pat-3",
+      "firstName": "Bekzod",
+      "lastName": "Kholmatov",
+      "dob": "1976-08-19",
+      "gender": "Male",
+      "phone": "+998 90 246 80 12",
+      "address": "Tashkent, Mirzo Ulugbek",
+      "doctorId": "doc-4"
+    },
+    {
+      "id": "pat-4",
+      "firstName": "Madina",
+      "lastName": "Usmonova",
+      "dob": "2001-02-27",
+      "gender": "Female",
+      "phone": "+998 93 864 20 10",
+      "address": "Tashkent, Shayxontohur",
+      "doctorId": "doc-3"
+    },
+    {
+      "id": "pat-5",
+      "firstName": "Sardor",
+      "lastName": "Muminov",
+      "dob": "1992-06-15",
+      "gender": "Male",
+      "phone": "+998 95 709 11 22",
+      "address": "Tashkent, Sergeli",
+      "doctorId": "doc-5"
+    }
+  ],
+  "diagnoses": [
+    {
+      "id": "diag-1",
+      "patientId": "pat-1",
+      "icdCode": "I10",
+      "description": "Essential hypertension monitoring",
+      "severity": "Moderate",
+      "date": "2026-05-12",
+      "notes": "Blood pressure review scheduled in 30 days."
+    },
+    {
+      "id": "diag-2",
+      "patientId": "pat-2",
+      "icdCode": "G43",
+      "description": "Migraine assessment",
+      "severity": "Mild",
+      "date": "2026-05-22",
+      "notes": "Lifestyle triggers recorded and medication updated."
+    },
+    {
+      "id": "diag-3",
+      "patientId": "pat-3",
+      "icdCode": "M17",
+      "description": "Knee osteoarthritis review",
+      "severity": "Moderate",
+      "date": "2026-05-28",
+      "notes": "Physiotherapy plan created and follow-up arranged."
+    },
+    {
+      "id": "diag-4",
+      "patientId": "pat-4",
+      "icdCode": "L20",
+      "description": "Atopic dermatitis treatment",
+      "severity": "Mild",
+      "date": "2026-06-01",
+      "notes": "Topical treatment prescribed for two weeks."
+    },
+    {
+      "id": "diag-5",
+      "patientId": "pat-5",
+      "icdCode": "J06",
+      "description": "Upper respiratory infection",
+      "severity": "Severe",
+      "date": "2026-06-03",
+      "notes": "Symptoms monitored with urgent follow-up if fever persists."
+    }
+  ]
+}

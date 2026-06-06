@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareTrack Clinic MRMS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="loginView" class="login-shell">
+    <section class="brand-panel">
+      <div class="logo-mark">CT</div>
+      <h1>CareTrack Clinic</h1>
+      <p>Tibbiy yozuvlar, shifokorlar, bemorlar va tashxislarni boshqarish tizimi.</p>
+      <div class="login-hints">
+        <span>admin / admin123</span>
+        <span>clinician / clinic123</span>
+        <span>reception / frontdesk123</span>
+      </div>
+    </section>
+    <form id="loginForm" class="login-card">
+      <h2>Tizimga kirish</h2>
+      <label>Username<input name="username" value="admin" required></label>
+      <label>Password<input name="password" type="password" value="admin123" required></label>
+      <button type="submit">Kirish</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="logo-row"><div class="logo-mark small">CT</div><strong>CareTrack</strong></div>
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="doctors">Shifokorlar</button>
+      <button class="nav-btn" data-view="patients">Bemorlar</button>
+      <button class="nav-btn" data-view="diagnoses">Tashxislar</button>
+      <button class="nav-btn" data-view="reports">Hisobot</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Medical Records Management System</span>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="user-chip">
+          <span id="userName"></span>
+          <span id="userRole"></span>
+          <button id="logoutBtn">Chiqish</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <section class="dashboard-hero">
+          <div>
+            <span class="eyebrow">CareTrack operations</span>
+            <h3>Klinika yozuvlari bo'yicha boshqaruv paneli</h3>
+            <p>Shifokorlar, bemorlar va tashxis yozuvlarini bir joyda kuzatish uchun real-time klinik ko'rinish.</p>
+          </div>
+          <div class="hero-actions">
+            <button onclick="document.querySelector('[data-view=patients]').click()">Bemorlar</button>
+            <button class="secondary" onclick="document.querySelector('[data-view=diagnoses]').click()">Tashxislar</button>
+          </div>
+          <div class="hero-glass-card">
+            <span>Trusted care rate</span>
+            <strong>97%</strong>
+            <p>Bemor yozuvlari, shifokor biriktirish va tashxis nazorati yagona tizimda.</p>
+          </div>
+        </section>
+
+        <div class="stats-grid command-stats">
+          <article>
+            <span>Aktiv shifokorlar</span>
+            <strong id="statDoctors">0</strong>
+            <small id="doctorCoverage">0 yo'nalish qamrab olingan</small>
+          </article>
+          <article>
+            <span>Ro'yxatdagi bemorlar</span>
+            <strong id="statPatients">0</strong>
+            <small id="patientRatio">0 bemor / shifokor</small>
+          </article>
+          <article>
+            <span>Tashxis yozuvlari</span>
+            <strong id="statDiagnoses">0</strong>
+            <small id="diagnosisRatio">0 yozuv / bemor</small>
+          </article>
+          <article>
+            <span>Klinik bo'limlar</span>
+            <strong id="statDepartments">0</strong>
+            <small>Ko'p ixtisoslashgan markaz</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel clinical-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Patient queue</span>
+                <h3>So'nggi bemorlar</h3>
+              </div>
+              <button class="secondary" onclick="document.querySelector('[data-view=patients]').click()">Ko'rish</button>
+            </div>
+            <div id="recentPatients" class="patient-timeline"></div>
+          </section>
+
+          <section class="panel department-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Departments</span>
+                <h3>Yo'nalishlar bandligi</h3>
+              </div>
+            </div>
+            <div id="departmentLoad" class="department-load"></div>
+          </section>
+
+          <section class="panel severity-panel">
+            <span class="eyebrow">Clinical risk</span>
+            <h3>Tashxis og'irlik darajasi</h3>
+            <div id="severityMix" class="severity-mix"></div>
+          </section>
+
+          <section class="panel access-panel">
+            <span class="eyebrow">Access control</span>
+            <h3>Rol bo'yicha ruxsatlar</h3>
+            <div class="role-matrix">
+              <div><strong>Admin</strong><span>Full CRUD</span></div>
+              <div><strong>Clinician</strong><span>Bemor + tashxis update</span></div>
+              <div><strong>Reception</strong><span>Bemor registration</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="doctors" class="view">
+        <div class="toolbar">
+          <input id="doctorSearch" placeholder="Shifokor, mutaxassislik yoki bo'lim bo'yicha qidirish">
+          <button id="addDoctorBtn">+ Shifokor</button>
+        </div>
+        <div id="doctorsGrid" class="cards-grid"></div>
+      </section>
+
+      <section id="patients" class="view">
+        <div class="toolbar">
+          <input id="patientSearch" placeholder="Bemor ismi, telefon yoki manzil bo'yicha qidirish">
+          <select id="doctorFilter"><option value="">Barcha shifokorlar</option></select>
+          <button id="addPatientBtn">+ Bemor</button>
+        </div>
+        <div id="patientsGrid" class="cards-grid"></div>
+      </section>
+
+      <section id="diagnoses" class="view">
+        <div class="toolbar">
+          <input id="diagnosisSearch" placeholder="ICD, tavsif yoki og'irlik bo'yicha qidirish">
+          <select id="patientFilter"><option value="">Barcha bemorlar</option></select>
+          <button id="addDiagnosisBtn">+ Tashxis</button>
+        </div>
+        <div id="diagnosesGrid" class="table-panel"></div>
+      </section>
+
+      <section id="reports" class="view">
+        <section class="panel report">
+          <h3>CareTrack Clinic topshirig'i bajarilishi</h3>
+          <p>Ushbu web ilova briefdagi asosiy C.P4 va C.P5 talablarini qoplaydi: Shifokor, Bemor va Kasallik/Tashxis CRUD, rollar orqali ruxsat, qidiruv/filter va bog'langan bemor profili.</p>
+          <ul>
+            <li>Ma'lumotlar modeli: 1 shifokor -> ko'p bemor, 1 bemor -> ko'p tashxis.</li>
+            <li>Backend: Express REST API, JSON faylga saqlash.</li>
+            <li>Frontend: HTML, CSS, vanilla JavaScript, responsive dashboard.</li>
+            <li>Test uchun: turli rollar bilan kirib CRUD tugmalarining ochilishi/yopilishini tekshiring.</li>
+          </ul>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="entityDialog">
+    <form id="entityForm" method="dialog">
+      <header>
+        <h3 id="dialogTitle"></h3>
+        <button type="button" id="closeDialog">x</button>
+      </header>
+      <div id="formFields" class="form-grid"></div>
+      <footer>
+        <button type="button" id="cancelDialog">Bekor qilish</button>
+        <button type="submit">Saqlash</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog">
+    <div class="profile-modal">
+      <header>
+        <h3 id="profileTitle">Bemor profili</h3>
+        <button type="button" id="closeProfile">x</button>
+      </header>
+      <div id="profileBody"></div>
+    </div>
+  </dialog>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
